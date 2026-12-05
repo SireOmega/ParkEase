@@ -16,11 +16,10 @@ export const ProviderLoginScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[calc(100vh-60px)] flex items-center justify-center p-4 bg-slate-100">
-      {/* Split Card: Driveway photo left, Login form right */}
+    <main className="min-h-[calc(100vh-60px)] flex items-center justify-center p-4 bg-slate-100">
       <div className="w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden grid grid-cols-1 md:grid-cols-2">
         {/* Left Side: Driveway Illustration & Value Proposition */}
-        <div className="relative hidden md:flex flex-col justify-between p-8 bg-gradient-to-br from-[#1E3A5F] to-[#0F172A] text-white">
+        <section className="relative hidden md:flex flex-col justify-between p-8 bg-gradient-to-br from-[#1E3A5F] to-[#0F172A] text-white">
           <div>
             <div className="flex items-center gap-2">
               <ParkEaseLogo size="sm" />
@@ -37,11 +36,12 @@ export const ProviderLoginScreen: React.FC = () => {
             </p>
           </div>
 
-          {/* Driveway Illustration Container */}
           <div className="my-6 rounded-2xl overflow-hidden border border-white/20 shadow-lg bg-slate-800">
             <img
-              src={DRIVEWAY_PRESETS[0].dataUri}
-              alt="Driveway illustration"
+              src={DRIVEWAY_PRESETS[0].imageUrl}
+              alt="Covered Garden Porch driveway illustration"
+              width={400}
+              height={250}
               className="w-full h-44 object-cover"
             />
           </div>
@@ -50,10 +50,10 @@ export const ProviderLoginScreen: React.FC = () => {
             <span>VTU Academic Demonstration</span>
             <span>Bengaluru, India</span>
           </div>
-        </div>
+        </section>
 
         {/* Right Side: Login Form */}
-        <div className="p-8 sm:p-12 flex flex-col justify-center">
+        <section className="p-8 sm:p-12 flex flex-col justify-center">
           <div className="mb-6">
             <div className="md:hidden mb-4">
               <ParkEaseLogo size="md" showWordmark />
@@ -66,15 +66,21 @@ export const ProviderLoginScreen: React.FC = () => {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
+              <label
+                htmlFor="provider-email"
+                className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5"
+              >
                 Email Address
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Mail className="w-4 h-4" />
+                  <Mail className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <input
+                  id="provider-email"
                   type="email"
+                  inputMode="email"
+                  autoComplete="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -85,15 +91,20 @@ export const ProviderLoginScreen: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
+              <label
+                htmlFor="provider-password"
+                className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5"
+              >
                 Password
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Lock className="w-4 h-4" />
+                  <Lock className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <input
+                  id="provider-password"
                   type="password"
+                  autoComplete="current-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -104,19 +115,19 @@ export const ProviderLoginScreen: React.FC = () => {
 
             <button
               type="submit"
-              className="w-full mt-2 py-3.5 px-6 rounded-xl bg-[#1E6B43] hover:bg-[#165634] text-white font-bold text-sm shadow-lg shadow-emerald-800/20 transition-all flex items-center justify-center gap-2 group active:scale-[0.99]"
+              className="btn-primary w-full mt-2 py-3.5 px-6 rounded-xl text-sm shadow-lg shadow-emerald-800/20 flex items-center justify-center gap-2 group"
             >
               <span>Login to Dashboard</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </button>
           </form>
 
           <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
             <span>Demo Account: Rohan</span>
-            <span>Pre-filled & Ready</span>
+            <span>Pre-filled &amp; Ready</span>
           </div>
-        </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 };

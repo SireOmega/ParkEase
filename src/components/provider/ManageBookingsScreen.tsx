@@ -17,7 +17,7 @@ export const ManageBookingsScreen: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">Manage Bookings</h1>
           <p className="mt-1 text-xs text-slate-500 font-medium">
@@ -25,8 +25,11 @@ export const ManageBookingsScreen: React.FC = () => {
           </p>
         </div>
 
-        {/* Status Filters */}
-        <div className="flex items-center gap-1.5 overflow-x-auto p-1 bg-slate-200/70 rounded-xl self-start sm:self-auto">
+        <div
+          role="tablist"
+          aria-label="Filter bookings by status"
+          className="flex items-center gap-1.5 overflow-x-auto p-1 bg-slate-200/70 rounded-xl self-start sm:self-auto"
+        >
           {(['All', 'Pending', 'Confirmed', 'Completed', 'Cancelled', 'Rejected'] as const).map(
             (tab) => {
               const count =
@@ -38,12 +41,10 @@ export const ManageBookingsScreen: React.FC = () => {
                 <button
                   key={tab}
                   type="button"
+                  role="tab"
+                  aria-selected={filterTab === tab}
                   onClick={() => setFilterTab(tab)}
-                  className={`py-1.5 px-3 rounded-lg text-xs font-bold transition whitespace-nowrap ${
-                    filterTab === tab
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                  className="segmented-tab px-3 whitespace-nowrap"
                 >
                   {tab} ({count})
                 </button>
@@ -51,86 +52,76 @@ export const ManageBookingsScreen: React.FC = () => {
             },
           )}
         </div>
-      </div>
+      </header>
 
-      {/* Bookings List */}
-      <div className="space-y-3">
+      <div>
         {filteredBookings.length === 0 ? (
           <div className="p-12 text-center rounded-3xl bg-white border border-slate-200 text-slate-400">
-            <Calendar className="w-10 h-10 mx-auto text-slate-300 stroke-1 mb-2" />
+            <Calendar className="w-10 h-10 mx-auto text-slate-300 stroke-1 mb-2" aria-hidden="true" />
             <p className="text-xs font-semibold">No bookings found for &quot;{filterTab}&quot;</p>
           </div>
         ) : (
-          filteredBookings.map((b) => {
-            const isPending = b.status === 'Pending';
-            const isConfirmed = b.status === 'Confirmed';
+          <ul className="space-y-3">
+            {filteredBookings.map((b) => {
+              const isPending = b.status === 'Pending';
 
-            return (
-              <div
-                key={b.id}
-                className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 transition hover:border-slate-300"
-              >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-slate-100 text-slate-700">
-                      {b.vehicleType}
-                    </span>
-                    <h3 className="text-sm font-bold text-slate-900">{b.spaceTitle}</h3>
-                    <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                        isConfirmed
-                          ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                          : isPending
-                          ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                          : 'bg-slate-100 text-slate-600'
-                      }`}
-                    >
-                      {b.status}
-                    </span>
-                  </div>
+              return (
+                <li key={b.id}>
+                  <article className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 transition hover:border-slate-300">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-slate-100 text-slate-700">
+                          {b.vehicleType}
+                        </span>
+                        <h2 className="text-sm font-bold text-slate-900">{b.spaceTitle}</h2>
+                        <span className="status-badge" data-status={b.status}>
+                          {b.status}
+                        </span>
+                      </div>
 
-                  <p className="mt-1 text-xs text-slate-600 font-medium">
-                    {b.durationHours} hr{b.durationHours > 1 ? 's' : ''} •{' '}
-                    <span className="font-bold text-[#1E6B43] tabular-nums">
-                      {formatInr(b.totalPriceInr)}
-                    </span>{' '}
-                    • <span className="text-slate-500">Requested: {b.requestedAtLabel}</span>
-                  </p>
+                      <p className="mt-1 text-xs text-slate-600 font-medium">
+                        {b.durationHours} hr{b.durationHours > 1 ? 's' : ''} •{' '}
+                        <span className="font-bold text-[#1E6B43] tabular-nums">
+                          {formatInr(b.totalPriceInr)}
+                        </span>{' '}
+                        • <span className="text-slate-500">Requested: {b.requestedAtLabel}</span>
+                      </p>
 
-                  <div className="mt-1 flex items-center gap-3 text-[11px] text-slate-400 font-mono">
-                    <span>{b.id}</span>
-                    <span>•</span>
-                    <span className="flex items-center gap-1 font-sans">
-                      <Clock className="w-3 h-3" /> {b.scheduleLabel}
-                    </span>
-                  </div>
-                </div>
+                      <div className="mt-1 flex items-center gap-3 text-[11px] text-slate-400 font-mono">
+                        <span>{b.id}</span>
+                        <span aria-hidden="true">•</span>
+                        <span className="flex items-center gap-1 font-sans">
+                          <Clock className="w-3 h-3" aria-hidden="true" /> {b.scheduleLabel}
+                        </span>
+                      </div>
+                    </div>
 
-                {/* Actions: Accept/Reject when Pending */}
-                {isPending && (
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => acceptBooking(b.id)}
-                      className="py-2 px-4 rounded-xl bg-[#1E6B43] hover:bg-[#165634] text-white font-bold text-xs shadow-sm transition active:scale-95 flex items-center gap-1.5"
-                    >
-                      <Check className="w-4 h-4 stroke-[2.5]" />
-                      <span>Accept</span>
-                    </button>
+                    {isPending && (
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => acceptBooking(b.id)}
+                          className="btn-primary py-2 px-4 rounded-xl text-xs shadow-sm flex items-center gap-1.5"
+                        >
+                          <Check className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
+                          <span>Accept</span>
+                        </button>
 
-                    <button
-                      type="button"
-                      onClick={() => rejectBooking(b.id)}
-                      className="py-2 px-3 rounded-xl border border-red-300 text-red-600 hover:bg-red-50 font-bold text-xs transition active:scale-95 flex items-center gap-1"
-                    >
-                      <X className="w-4 h-4" />
-                      <span>Reject</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            );
-          })
+                        <button
+                          type="button"
+                          onClick={() => rejectBooking(b.id)}
+                          className="py-2 px-3 rounded-xl border border-red-300 text-red-600 hover:bg-red-50 font-bold text-xs transition active:scale-95 flex items-center gap-1"
+                        >
+                          <X className="w-4 h-4" aria-hidden="true" />
+                          <span>Reject</span>
+                        </button>
+                      </div>
+                    )}
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </div>
     </div>

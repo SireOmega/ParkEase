@@ -7,10 +7,10 @@ export const SplashScreen: React.FC = () => {
   const { setSeekerScreen } = useParkEase();
 
   return (
-    <div className="relative flex-1 flex flex-col justify-between p-6 bg-gradient-to-b from-emerald-50/60 via-white to-emerald-50/30">
+    <section className="relative flex-1 flex flex-col justify-between p-6 bg-gradient-to-b from-emerald-50/60 via-white to-emerald-50/30">
       {/* Center Branding Block */}
       <div className="flex-1 flex flex-col items-center justify-center text-center px-4">
-        <div className="mb-6 transform transition hover:scale-105 duration-300">
+        <div className="mb-6">
           <ParkEaseLogo size="xl" />
         </div>
 
@@ -24,7 +24,7 @@ export const SplashScreen: React.FC = () => {
 
         {/* Bengaluru City Badge */}
         <div className="mt-5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8F5EE] border border-[#B7E4C7] text-xs font-semibold text-[#1E6B43]">
-          <span className="w-2 h-2 rounded-full bg-[#1E6B43] animate-pulse" />
+          <span className="w-2 h-2 rounded-full bg-[#1E6B43] animate-pulse" aria-hidden="true" />
           Bengaluru, India
         </div>
       </div>
@@ -34,10 +34,10 @@ export const SplashScreen: React.FC = () => {
         <button
           type="button"
           onClick={() => setSeekerScreen('location')}
-          className="w-full py-3.5 px-6 rounded-2xl bg-[#1E6B43] hover:bg-[#165634] text-white font-semibold text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group active:scale-[0.98]"
+          className="btn-primary w-full py-3.5 px-6 rounded-2xl text-base shadow-md hover:shadow-lg flex items-center justify-center gap-2 group"
         >
           <span>Get Started</span>
-          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </button>
 
         <button
@@ -48,6 +48,6 @@ export const SplashScreen: React.FC = () => {
           Login
         </button>
       </div>
-    </div>
+    </section>
   );
 };

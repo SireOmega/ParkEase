@@ -16,21 +16,15 @@ export const SpaceDetailsScreen: React.FC = () => {
     toggleFavorite,
   } = useParkEase();
 
-  // Selected space fallback to first
   const space = state.spaces.find((s) => s.id === selectedSpaceId) ?? state.spaces[0];
-
-  // Favorite status
   const isFavorite = space ? state.favoriteSpaceIds.includes(space.id) : false;
 
-  // Selected vehicle default
   const defaultVehicle: VehicleType =
     space && activeFilter !== 'All' && space.supportedVehicles.includes(activeFilter)
       ? activeFilter
       : space?.supportedVehicles[0] ?? 'Car';
 
   const [selectedVehicle, setSelectedVehicle] = useState<VehicleType>(defaultVehicle);
-
-  // Duration selection: default is 2 hrs (solid green per spec)
   const [durationChoice, setDurationChoice] = useState<DurationChoice>(2);
   const [customHours, setCustomHours] = useState<number>(4);
 
@@ -45,7 +39,8 @@ export const SpaceDetailsScreen: React.FC = () => {
   const effectiveDuration = durationChoice === 'custom' ? Math.max(1, customHours) : durationChoice;
   const totalPrice = space.hourlyRateInr * effectiveDuration;
 
-  const handleBookNow = () => {
+  const handleBookNow = (e: React.FormEvent) => {
+    e.preventDefault();
     createBooking({
       space,
       vehicleType: selectedVehicle,
@@ -55,11 +50,21 @@ export const SpaceDetailsScreen: React.FC = () => {
   };
 
   return (
-    <div className="relative flex-1 flex flex-col h-full bg-white overflow-y-auto">
+    <article className="relative flex-1 flex flex-col h-full bg-white overflow-y-auto">
       {/* Top Banner Image with Overlay Controls */}
       <div className="relative w-full h-56 bg-slate-900 shrink-0">
-        <img src={space.imageUrl} alt={space.title} className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-black/30" />
+        <img
+          src={space.imageUrl}
+          alt={space.title}
+          width={400}
+          height={250}
+          fetchPriority="high"
+          className="w-full h-full object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-black/30"
+        />
 
         {/* Back Arrow & Favorite Heart */}
         <div className="absolute top-4 inset-x-4 flex items-center justify-between z-10">
@@ -69,70 +74,74 @@ export const SpaceDetailsScreen: React.FC = () => {
             aria-label="Back to map"
             className="w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-slate-800 shadow hover:bg-white transition"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-5 h-5" aria-hidden="true" />
           </button>
 
           <button
             type="button"
             onClick={() => toggleFavorite(space.id)}
-            aria-label="Favorite"
+            aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+            aria-pressed={isFavorite}
             className={`w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow transition ${
               isFavorite ? 'text-rose-600' : 'text-slate-600 hover:text-rose-500'
             }`}
           >
-            <Heart className={`w-5 h-5 ${isFavorite ? 'fill-rose-500 text-rose-500' : ''}`} />
+            <Heart
+              className={`w-5 h-5 ${isFavorite ? 'fill-rose-500 text-rose-500' : ''}`}
+              aria-hidden="true"
+            />
           </button>
         </div>
 
-        {/* Floating Tag */}
         <div className="absolute bottom-3 left-4">
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-600/90 text-white text-xs font-semibold backdrop-blur-xs">
-            <ShieldCheck className="w-3.5 h-3.5" /> Verified Host
+            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" /> Verified Host
           </span>
         </div>
       </div>
 
       {/* Space Details Body */}
-      <div className="p-5 flex-1 flex flex-col">
-        {/* Title & Rating */}
-        <div>
-          <h2 className="text-xl font-extrabold text-slate-900 leading-tight">{space.title}</h2>
-          <p className="mt-1 text-xs text-slate-500 leading-normal">{space.address}</p>
+      <form onSubmit={handleBookNow} className="p-5 flex-1 flex flex-col">
+        <header>
+          <h1 className="text-xl font-extrabold text-slate-900 leading-tight">{space.title}</h1>
+          <address className="mt-1 text-xs text-slate-500 leading-normal not-italic">
+            {space.address}
+          </address>
 
           <div className="mt-2.5 flex items-center gap-3 text-xs">
             <div className="flex items-center gap-1 font-semibold text-slate-800">
-              <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+              <Star className="w-4 h-4 fill-amber-400 text-amber-400" aria-hidden="true" />
               <span>{space.rating > 0 ? space.rating.toFixed(1) : 'New'}</span>
               <span className="text-slate-400 font-normal">
                 ({space.reviewCount > 0 ? `${space.reviewCount} reviews` : 'Fresh listing'})
               </span>
             </div>
-            <span className="text-slate-300">•</span>
+            <span className="text-slate-300" aria-hidden="true">•</span>
             <span className="font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
               {formatDistance(space.distanceMeters)} ({space.walkMinutes} min walk)
             </span>
           </div>
-        </div>
+        </header>
 
         {/* Specs Pill Row */}
-        <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
+        <dl className="mt-4 grid grid-cols-2 gap-2 text-xs">
           <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2">
-            <Maximize2 className="w-4 h-4 text-slate-400 shrink-0" />
+            <Maximize2 className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
             <div>
-              <p className="text-[10px] text-slate-400 font-medium">Dimensions</p>
-              <p className="font-semibold text-slate-800 tabular-nums">
+              <dt className="text-[10px] text-slate-400 font-medium">Dimensions</dt>
+              <dd className="font-semibold text-slate-800 tabular-nums">
                 {space.dimensionsFt.width} × {space.dimensionsFt.length} ft
-              </p>
+              </dd>
             </div>
           </div>
           <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2">
-            <Clock className="w-4 h-4 text-slate-400 shrink-0" />
+            <Clock className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
             <div>
-              <p className="text-[10px] text-slate-400 font-medium">Availability</p>
-              <p className="font-semibold text-slate-800 truncate">{space.availabilityWindow}</p>
+              <dt className="text-[10px] text-slate-400 font-medium">Availability</dt>
+              <dd className="font-semibold text-slate-800 truncate">{space.availabilityWindow}</dd>
             </div>
           </div>
-        </div>
+        </dl>
 
         {/* Hourly Rate Display */}
         <div className="mt-4 pb-4 border-b border-slate-100 flex items-baseline justify-between">
@@ -140,79 +149,89 @@ export const SpaceDetailsScreen: React.FC = () => {
             Hourly Rate
           </span>
           <span className="text-2xl font-black text-[#1E6B43] tabular-nums">
-            {formatInr(space.hourlyRateInr)} <span className="text-xs font-semibold text-slate-500">/ hour</span>
+            {formatInr(space.hourlyRateInr)}{' '}
+            <span className="text-xs font-semibold text-slate-500">/ hour</span>
           </span>
         </div>
 
-        {/* Supported Vehicle Selector */}
-        <div className="mt-4">
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2">
+        {/* Supported Vehicle Selector (Native radio inputs styled via CSS :has(:checked)) */}
+        <fieldset className="mt-4">
+          <legend className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2">
             Select Vehicle
-          </label>
+          </legend>
           <div className="grid grid-cols-3 gap-2">
-            {space.supportedVehicles.map((v) => {
-              const isSelected = selectedVehicle === v;
-              return (
-                <button
-                  key={v}
-                  type="button"
-                  onClick={() => setSelectedVehicle(v)}
-                  className={`py-2 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-                    isSelected
-                      ? 'border-[#1E6B43] bg-[#E8F5EE] text-[#1E6B43]'
-                      : 'border-slate-200 text-slate-600 hover:bg-slate-50'
-                  }`}
-                >
-                  {isSelected && <Check className="w-3.5 h-3.5 text-[#1E6B43]" />}
-                  <span>{v}</span>
-                </button>
-              );
-            })}
+            {space.supportedVehicles.map((v) => (
+              <label
+                key={v}
+                data-variant="tint"
+                className="choice-tile py-2 px-3 text-xs font-bold flex items-center justify-center gap-1.5"
+              >
+                <input
+                  type="radio"
+                  name="seeker-vehicle"
+                  value={v}
+                  checked={selectedVehicle === v}
+                  onChange={() => setSelectedVehicle(v)}
+                  className="visually-hidden"
+                />
+                <span className="choice-check-indicator" aria-hidden="true">
+                  <Check className="w-3.5 h-3.5 text-[#1E6B43]" />
+                </span>
+                <span>{v}</span>
+              </label>
+            ))}
           </div>
-        </div>
+        </fieldset>
 
-        {/* Duration Selection (Default 2 hrs is solid green) */}
-        <div className="mt-5">
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2">
+        {/* Duration Selection (Native radio inputs styled via CSS :has(:checked)) */}
+        <fieldset className="mt-5">
+          <legend className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2">
             Parking Duration
-          </label>
+          </legend>
           <div className="grid grid-cols-4 gap-2">
-            {([1, 2, 3] as const).map((hours) => {
-              const isSelected = durationChoice === hours;
-              return (
-                <button
-                  key={hours}
-                  type="button"
-                  onClick={() => setDurationChoice(hours)}
-                  className={`py-2 rounded-xl text-xs font-bold transition active:scale-95 ${
-                    isSelected
-                      ? 'bg-[#1E6B43] text-white shadow-sm'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
+            {([1, 2, 3] as const).map((hours) => (
+              <label
+                key={hours}
+                data-variant="solid"
+                className="choice-tile py-2 text-xs font-bold flex items-center justify-center"
+              >
+                <input
+                  type="radio"
+                  name="parking-duration"
+                  value={hours}
+                  checked={durationChoice === hours}
+                  onChange={() => setDurationChoice(hours)}
+                  className="visually-hidden"
+                />
+                <span>
                   {hours} hr{hours > 1 ? 's' : ''}
-                </button>
-              );
-            })}
+                </span>
+              </label>
+            ))}
 
-            <button
-              type="button"
-              onClick={() => setDurationChoice('custom')}
-              className={`py-2 rounded-xl text-xs font-bold transition active:scale-95 ${
-                durationChoice === 'custom'
-                  ? 'bg-[#1E6B43] text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-              }`}
+            <label
+              data-variant="solid"
+              className="choice-tile py-2 text-xs font-bold flex items-center justify-center"
             >
-              Custom
-            </button>
+              <input
+                type="radio"
+                name="parking-duration"
+                value="custom"
+                checked={durationChoice === 'custom'}
+                onChange={() => setDurationChoice('custom')}
+                className="visually-hidden"
+              />
+              <span>Custom</span>
+            </label>
           </div>
 
-          {/* Custom Hours Numeric Input */}
           {durationChoice === 'custom' && (
             <div className="mt-2.5 flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-xs text-slate-500 font-medium">Hours (1–24):</span>
+              <label htmlFor="custom-hours-input" className="text-xs text-slate-500 font-medium">
+                Hours (1–24):
+              </label>
               <input
+                id="custom-hours-input"
                 type="number"
                 min={1}
                 max={24}
@@ -222,7 +241,7 @@ export const SpaceDetailsScreen: React.FC = () => {
               />
             </div>
           )}
-        </div>
+        </fieldset>
 
         {/* Live Total Price & Book Now CTA */}
         <div className="mt-auto pt-6">
@@ -236,14 +255,13 @@ export const SpaceDetailsScreen: React.FC = () => {
           </div>
 
           <button
-            type="button"
-            onClick={handleBookNow}
-            className="w-full py-3.5 px-6 rounded-2xl bg-[#1E6B43] hover:bg-[#165634] text-white font-bold text-base shadow-lg transition active:scale-[0.98]"
+            type="submit"
+            className="btn-primary w-full py-3.5 px-6 rounded-2xl text-base shadow-lg"
           >
             Book Now
           </button>
         </div>
-      </div>
-    </div>
+      </form>
+    </article>
   );
 };

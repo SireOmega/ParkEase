@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="100%" height="100%">
+  <defs>
+    <linearGradient id="warmSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FED7AA" />
+      <stop offset="100%" stop-color="#FFEDD5" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="250" fill="url(#warmSky)" />
+  <rect x="40" y="60" width="320" height="110" fill="#FEF3C7" stroke="#FDE68A" />
+  <rect x="80" y="90" width="50" height="80" fill="#78350F" />
+  <rect x="260" y="90" width="60" height="50" fill="#93C5FD" stroke="#3B82F6" stroke-width="2" />
+  <rect x="60" y="50" width="280" height="15" fill="#92400E" rx="3" />
+  <line x1="90" y1="50" x2="70" y2="170" stroke="#78350F" stroke-width="6" />
+  <line x1="310" y1="50" x2="330" y2="170" stroke="#78350F" stroke-width="6" />
+  <polygon points="50,170 350,170 400,250 0,250" fill="#CBD5E1" />
+  <circle cx="200" cy="210" r="16" fill="#1E6B43" />
+  <text x="200" y="216" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">P</text>
+  <rect x="140" y="155" width="20" height="15" fill="#EA580C" rx="2" />
+  <circle cx="150" cy="150" r="10" fill="#16A34A" />
+  <rect x="240" y="155" width="20" height="15" fill="#EA580C" rx="2" />
+  <circle cx="250" cy="150" r="10" fill="#16A34A" />
+</svg>

@@ -30,7 +30,9 @@ export const DailyEarningsBarChart: React.FC<DailyEarningsBarChartProps> = ({
     <div className="w-full">
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="w-full h-auto overflow-visible select-none"
+        role="img"
+        aria-label="Daily earnings distribution bar chart"
+        className="chart-svg"
       >
         <defs>
           <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
@@ -39,14 +41,12 @@ export const DailyEarningsBarChart: React.FC<DailyEarningsBarChartProps> = ({
           </linearGradient>
         </defs>
 
-        {/* Base axis */}
         <line
           x1={paddingLeft - 10}
           y1={paddingTop + chartHeight}
           x2={width - paddingRight + 10}
           y2={paddingTop + chartHeight}
-          stroke="#CBD5E1"
-          strokeWidth="1.5"
+          className="chart-axis"
         />
 
         {data.map((item, index) => {
@@ -56,21 +56,11 @@ export const DailyEarningsBarChart: React.FC<DailyEarningsBarChartProps> = ({
           const barX = centerX - barWidth / 2;
 
           return (
-            <g key={item.label} className="group cursor-pointer">
-              {/* Amount Label on top of bar */}
-              <text
-                x={centerX}
-                y={barY - 8}
-                textAnchor="middle"
-                fontSize="12"
-                fontWeight="700"
-                fill="#1E6B43"
-                className="tabular-nums"
-              >
+            <g key={item.label} className="chart-group cursor-pointer">
+              <text x={centerX} y={barY - 8} className="chart-bar-value">
                 {formatInr(item.amount)}
               </text>
 
-              {/* Vertical Bar */}
               <rect
                 x={barX}
                 y={barY}
@@ -78,18 +68,10 @@ export const DailyEarningsBarChart: React.FC<DailyEarningsBarChartProps> = ({
                 height={barHeight}
                 rx="6"
                 fill="url(#barGrad)"
-                className="transition-all duration-200 group-hover:opacity-90"
+                className="chart-bar"
               />
 
-              {/* Date / Day Label */}
-              <text
-                x={centerX}
-                y={height - 10}
-                textAnchor="middle"
-                fontSize="12"
-                fontWeight="600"
-                fill="#475569"
-              >
+              <text x={centerX} y={height - 10} className="chart-label">
                 {item.label}
               </text>
 

@@ -21,27 +21,20 @@ export const SeekerMapView: React.FC = () => {
 
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Filter spaces based on active filter and search query
   const filteredSpaces = useMemo(() => {
     return state.spaces.filter((space) => {
       if (!space.isActive) return false;
-
-      // Filter by vehicle type
       if (activeFilter !== 'All' && !space.supportedVehicles.includes(activeFilter)) {
         return false;
       }
-
-      // Filter by search query (title or address)
       if (searchQuery.trim().length > 0) {
         const q = searchQuery.toLowerCase();
         return space.title.toLowerCase().includes(q) || space.address.toLowerCase().includes(q);
       }
-
       return true;
     });
   }, [state.spaces, activeFilter, searchQuery]);
 
-  // Selected space for floating preview card (defaults to s1 "Green View Parking" if present)
   const activeSpace: ParkingSpace | undefined = useMemo(() => {
     const found = state.spaces.find((s) => s.id === selectedSpaceId);
     if (found) return found;
@@ -49,7 +42,9 @@ export const SeekerMapView: React.FC = () => {
   }, [state.spaces, selectedSpaceId, filteredSpaces]);
 
   return (
-    <div className="relative flex-1 flex flex-col h-full overflow-hidden bg-slate-50">
+    <section className="relative flex-1 flex flex-col h-full overflow-hidden bg-slate-50">
+      <h1 className="visually-hidden">Nearby Parking Spaces in Bengaluru</h1>
+
       {/* Top Header */}
       <header className="relative z-20 flex items-center justify-between px-4 py-3 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
         <button
@@ -57,10 +52,10 @@ export const SeekerMapView: React.FC = () => {
           aria-label="Menu"
           className="p-2 text-slate-700 hover:bg-slate-100 rounded-full transition"
         >
-          <Menu className="w-5 h-5" />
+          <Menu className="w-5 h-5" aria-hidden="true" />
         </button>
 
-        <div className="flex items-center gap-1.5 cursor-pointer">
+        <div className="flex items-center gap-1.5">
           <ParkEaseLogo size="sm" showWordmark />
         </div>
 
@@ -69,41 +64,45 @@ export const SeekerMapView: React.FC = () => {
           aria-label="Notifications"
           className="p-2 text-slate-700 hover:bg-slate-100 rounded-full transition relative"
         >
-          <Bell className="w-5 h-5" />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-600" />
+          <Bell className="w-5 h-5" aria-hidden="true" />
+          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-600" aria-hidden="true" />
         </button>
       </header>
 
-      {/* Floating Controls: Search & Vehicle Filter Pills */}
+      {/* Floating Controls: Semantic <search> & Vehicle Filter Pills */}
       <div className="absolute top-16 inset-x-0 z-20 px-3.5 flex flex-col gap-2 pointer-events-none">
-        {/* Search Input */}
-        <div className="relative w-full pointer-events-auto">
+        <search className="relative w-full pointer-events-auto">
+          <label htmlFor="seeker-space-search" className="visually-hidden">
+            Search nearby parking spaces
+          </label>
           <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-slate-400">
-            <Search className="w-4 h-4" />
+            <Search className="w-4 h-4" aria-hidden="true" />
           </div>
           <input
+            id="seeker-space-search"
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search nearby..."
             className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white text-slate-900 text-xs font-medium placeholder-slate-400 shadow-md border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-[#1E6B43]/50 transition"
           />
-        </div>
+        </search>
 
         {/* Filter Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 pointer-events-auto no-scrollbar">
+        <div
+          role="group"
+          aria-label="Filter by vehicle type"
+          className="flex items-center gap-2 overflow-x-auto pb-1 pointer-events-auto no-scrollbar"
+        >
           {FILTER_OPTIONS.map((filter) => {
             const isActive = activeFilter === filter;
             return (
               <button
                 key={filter}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveFilter(filter)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all shadow-xs border ${
-                  isActive
-                    ? 'bg-[#E8F5EE] text-[#1E6B43] border-[#A7F3D0] shadow-sm'
-                    : 'bg-white text-slate-600 border-slate-200/80 hover:bg-slate-50'
-                }`}
+                className="filter-pill"
               >
                 {filter === 'All' ? 'All Spaces' : filter}
               </button>
@@ -122,32 +121,35 @@ export const SeekerMapView: React.FC = () => {
         />
       </div>
 
-      {/* Floating Preview Card (Floating above bottom navigation) */}
+      {/* Floating Preview Card (Semantic button above bottom navigation) */}
       {activeSpace && (
         <div className="absolute bottom-16 inset-x-3.5 z-20 pointer-events-auto">
-          <div
+          <button
+            type="button"
             onClick={() => {
               setSelectedSpaceId(activeSpace.id);
               setSeekerScreen('details');
             }}
-            className="bg-white rounded-2xl p-3 shadow-xl border border-slate-200/90 flex items-center gap-3.5 cursor-pointer hover:border-[#1E6B43] transition-all transform active:scale-[0.99]"
+            className="w-full text-left bg-white rounded-2xl p-3 shadow-xl border border-slate-200/90 flex items-center gap-3.5 cursor-pointer hover:border-[#1E6B43] transition-all active:scale-[0.99] group"
           >
-            {/* Space Thumbnail */}
             <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-slate-100 border border-slate-200/60">
               <img
                 src={activeSpace.imageUrl}
                 alt={activeSpace.title}
+                width={64}
+                height={64}
                 className="w-full h-full object-cover"
               />
             </div>
 
-            {/* Info */}
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1">
-                <h3 className="text-sm font-bold text-slate-900 truncate">{activeSpace.title}</h3>
+                <h2 className="text-sm font-bold text-slate-900 truncate">{activeSpace.title}</h2>
                 <div className="flex items-center gap-0.5 text-amber-500 shrink-0 text-xs font-semibold">
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                  <span className="text-slate-800">{activeSpace.rating > 0 ? activeSpace.rating.toFixed(1) : 'New'}</span>
+                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
+                  <span className="text-slate-800">
+                    {activeSpace.rating > 0 ? activeSpace.rating.toFixed(1) : 'New'}
+                  </span>
                 </div>
               </div>
 
@@ -159,15 +161,21 @@ export const SeekerMapView: React.FC = () => {
               </p>
 
               <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-400">
-                <span>{activeSpace.dimensionsFt.width}×{activeSpace.dimensionsFt.length} ft</span>
-                <span className="text-[#1E6B43] font-semibold inline-flex items-center gap-1 group">
-                  Book <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+                <span>
+                  {activeSpace.dimensionsFt.width}×{activeSpace.dimensionsFt.length} ft
+                </span>
+                <span className="text-[#1E6B43] font-semibold inline-flex items-center gap-1">
+                  Book{' '}
+                  <ArrowRight
+                    className="w-3 h-3 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </span>
               </div>
             </div>
-          </div>
+          </button>
         </div>
       )}
-    </div>
+    </section>
   );
 };

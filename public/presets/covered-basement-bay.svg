@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="100%" height="100%">
+  <rect width="400" height="250" fill="#1E293B" />
+  <rect x="0" y="0" width="400" height="50" fill="#334155" />
+  <rect x="60" y="0" width="30" height="80" fill="#475569" />
+  <rect x="310" y="0" width="30" height="80" fill="#475569" />
+  <circle cx="200" cy="40" r="12" fill="#FEF08A" opacity="0.8" />
+  <polygon points="0,110 400,110 400,250 0,250" fill="#334155" />
+  <polygon points="80,120 320,120 360,250 40,250" fill="#1E3A5F" opacity="0.3" />
+  <line x1="90" y1="120" x2="60" y2="250" stroke="#38BDF8" stroke-width="4" />
+  <line x1="310" y1="120" x2="340" y2="250" stroke="#38BDF8" stroke-width="4" />
+  <rect x="150" y="130" width="100" height="30" fill="#0F172A" rx="4" />
+  <text x="200" y="151" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#38BDF8" text-anchor="middle">BAY B-04</text>
+  <circle cx="200" cy="200" r="18" fill="#1E6B43" />
+  <text x="200" y="207" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">P</text>
+</svg>

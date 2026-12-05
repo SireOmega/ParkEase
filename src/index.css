@@ -2,7 +2,9 @@
 
 @theme {
   --color-primary: #1E6B43;
+  --color-primary-hover: #165634;
   --color-mint: #E8F5EE;
+  --color-mint-border: #B7E4C7;
   --color-provider-sidebar: #1E3A5F;
   --color-card: #FFFFFF;
   --color-canvas: #F8FAFC;
@@ -13,16 +15,44 @@
 }
 
 @layer base {
-  html, body {
+  html,
+  body {
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
     overscroll-behavior: none;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    accent-color: var(--color-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body::selection,
+  body *::selection {
+    background-color: var(--color-mint);
+    color: var(--color-primary);
   }
 }
 
 @layer utilities {
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
   }
 }
 
@@ -35,7 +65,666 @@
   scrollbar-width: none;
 }
 
-/* Modal and dialog backdrop rules per Modern Web Guidance */
+@layer components {
+  .noscript-fallback {
+    margin: 2rem auto;
+    max-inline-size: 28rem;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: var(--color-card);
+    border: 1px solid #E2E8F0;
+    text-align: center;
+  }
+
+  /* =========================================================
+     Brand Logo (replaces TS size dictionaries)
+     ========================================================= */
+  .parkease-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .parkease-logo-pin {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .parkease-logo-svg {
+    inline-size: 100%;
+    block-size: 100%;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.08));
+    transition: transform 0.2s ease;
+  }
+
+  .parkease-logo:hover .parkease-logo-svg {
+    transform: scale(1.05);
+  }
+
+  .parkease-logo-wordmark {
+    letter-spacing: -0.025em;
+    color: var(--color-text-main);
+  }
+
+  .parkease-logo[data-size="sm"] .parkease-logo-pin { inline-size: 1.5rem; block-size: 1.5rem; }
+  .parkease-logo[data-size="sm"] .parkease-logo-wordmark { font-size: 1rem; line-height: 1.5rem; font-weight: 700; }
+
+  .parkease-logo[data-size="md"] .parkease-logo-pin { inline-size: 2.25rem; block-size: 2.25rem; }
+  .parkease-logo[data-size="md"] .parkease-logo-wordmark { font-size: 1.25rem; line-height: 1.75rem; font-weight: 700; }
+
+  .parkease-logo[data-size="lg"] .parkease-logo-pin { inline-size: 3.5rem; block-size: 3.5rem; }
+  .parkease-logo[data-size="lg"] .parkease-logo-wordmark { font-size: 1.875rem; line-height: 2.25rem; font-weight: 800; }
+
+  .parkease-logo[data-size="xl"] .parkease-logo-pin { inline-size: 5rem; block-size: 5rem; }
+  .parkease-logo[data-size="xl"] .parkease-logo-wordmark { font-size: 2.25rem; line-height: 2.5rem; font-weight: 800; }
+
+  /* =========================================================
+     KPI Cards (replaces TS tintStyles dictionary)
+     ========================================================= */
+  .kpi-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    border-width: 1px;
+    border-style: solid;
+    padding: 1.25rem;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .kpi-card:hover {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+
+  .kpi-card[data-tint="blue"] {
+    background-color: rgb(239 246 255 / 0.7);
+    border-color: rgb(191 219 254 / 0.8);
+    color: #172554;
+  }
+  .kpi-card[data-tint="blue"] .kpi-card-icon {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+  }
+  .kpi-card[data-tint="blue"] .kpi-card-badge {
+    background-color: #DBEAFE;
+    color: #1E40AF;
+    border-color: #93C5FD;
+  }
+
+  .kpi-card[data-tint="green"] {
+    background-color: var(--color-mint);
+    border-color: var(--color-mint-border);
+    color: var(--color-primary);
+  }
+  .kpi-card[data-tint="green"] .kpi-card-icon {
+    background-color: #D8F3DC;
+    color: var(--color-primary);
+  }
+  .kpi-card[data-tint="green"] .kpi-card-badge {
+    background-color: #D1FAE5;
+    color: #065F46;
+    border-color: #A7F3D0;
+  }
+
+  .kpi-card[data-tint="amber"] {
+    background-color: rgb(255 251 235 / 0.8);
+    border-color: #FDE68A;
+    color: #451A03;
+  }
+  .kpi-card[data-tint="amber"] .kpi-card-icon {
+    background-color: #FEF3C7;
+    color: #B45309;
+  }
+  .kpi-card[data-tint="amber"] .kpi-card-badge {
+    background-color: #FEF3C7;
+    color: #92400E;
+    border-color: #FCD34D;
+  }
+
+  /* =========================================================
+     Shared Interactive Primitives & Status Badges
+     ========================================================= */
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    font-weight: 700;
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-primary-hover);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.625rem;
+    line-height: 0.875rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+  }
+
+  .status-badge[data-status="Confirmed"] {
+    background-color: var(--color-mint);
+    color: var(--color-primary);
+    border-color: #A7F3D0;
+  }
+
+  .status-badge[data-status="Pending"] {
+    background-color: #FFFBEB;
+    color: #92400E;
+    border-color: #FDE68A;
+  }
+
+  .status-badge[data-status="Completed"],
+  .status-badge[data-status="Cancelled"],
+  .status-badge[data-status="Rejected"] {
+    background-color: #F1F5F9;
+    color: #475569;
+  }
+
+  .filter-pill {
+    padding: 0.375rem 0.875rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid rgb(226 232 240 / 0.8);
+    background-color: #FFFFFF;
+    color: #475569;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+    transition: all 0.15s ease;
+  }
+
+  .filter-pill:hover {
+    background-color: #F8FAFC;
+  }
+
+  .filter-pill[aria-pressed="true"] {
+    background-color: var(--color-mint);
+    color: var(--color-primary);
+    border-color: #A7F3D0;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+  }
+
+  .segmented-tab {
+    padding-block: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 0.5rem;
+    color: #64748B;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .segmented-tab:hover {
+    color: #334155;
+  }
+
+  .segmented-tab[aria-selected="true"] {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  }
+
+  .seeker-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    color: #94A3B8;
+    transition: color 0.15s ease;
+  }
+
+  .seeker-nav-item:hover {
+    color: #475569;
+  }
+
+  .seeker-nav-item[aria-current="page"] {
+    color: var(--color-primary);
+  }
+
+  .seeker-nav-item[aria-current="page"] svg {
+    stroke-width: 2.5;
+  }
+
+  /* =========================================================
+     CSS :has(:checked) Form Tiles (replaces JS button/div selectors)
+     ========================================================= */
+  .choice-tile {
+    cursor: pointer;
+    border-radius: 0.75rem;
+    border: 1px solid #E2E8F0;
+    color: #475569;
+    background-color: #FFFFFF;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+
+  .choice-tile:hover {
+    background-color: #F8FAFC;
+  }
+
+  .choice-tile:has(:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .choice-tile[data-variant="tint"]:has(:checked) {
+    border-color: var(--color-primary);
+    background-color: var(--color-mint);
+    color: var(--color-primary);
+  }
+
+  .choice-tile[data-variant="solid"] {
+    border-color: transparent;
+    background-color: #F1F5F9;
+    color: #334155;
+  }
+
+  .choice-tile[data-variant="solid"]:hover {
+    background-color: #E2E8F0;
+  }
+
+  .choice-tile[data-variant="solid"]:has(:checked) {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  }
+
+  .choice-tile .choice-check-indicator {
+    display: none;
+  }
+
+  .choice-tile:has(:checked) .choice-check-indicator {
+    display: inline-flex;
+  }
+
+  .preset-tile {
+    cursor: pointer;
+    border-radius: 1rem;
+    border: 2px solid #E2E8F0;
+    background-color: #FFFFFF;
+    padding: 0.625rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .preset-tile:hover {
+    border-color: #CBD5E1;
+  }
+
+  .preset-tile:has(:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .preset-tile:has(:checked) {
+    border-color: var(--color-primary);
+    background-color: rgb(232 245 238 / 0.4);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
+  }
+
+  .preset-tile .preset-badge {
+    display: none;
+  }
+
+  .preset-tile:has(:checked) .preset-badge {
+    display: inline-flex;
+  }
+
+  /* =========================================================
+     Native Switch Control (CSS-styled checkbox[role="switch"])
+     ========================================================= */
+  .toggle-switch {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    inline-size: 2.75rem;
+    block-size: 1.5rem;
+    border-radius: 9999px;
+    background-color: #CBD5E1;
+    border: 2px solid transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+  }
+
+  .toggle-switch::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    border-radius: 9999px;
+    background-color: #FFFFFF;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+    transform: translateX(0);
+    transition: transform 0.2s ease;
+  }
+
+  .toggle-switch:checked {
+    background-color: var(--color-primary);
+  }
+
+  .toggle-switch:checked::before {
+    transform: translateX(1.25rem);
+  }
+
+  .toggle-switch:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  /* =========================================================
+     Native HTML <details> Disclosure in Presenter Bar
+     ========================================================= */
+  .presenter-disclosure summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .presenter-disclosure summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .presenter-disclosure-chevron {
+    transition: transform 0.15s ease;
+  }
+
+  .presenter-disclosure[open] .presenter-disclosure-chevron {
+    transform: rotate(180deg);
+  }
+
+  .presenter-disclosure-panel {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 100%;
+    background-color: #0F172A;
+    border-bottom: 1px solid #1E293B;
+    padding: 0.5rem 0.75rem 0.625rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0.5rem;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+    z-index: 50;
+  }
+
+  /* =========================================================
+     Provider Sidebar & Mobile Drawer
+     ========================================================= */
+  .provider-sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 40;
+    inline-size: 16rem;
+    background-color: var(--color-provider-sidebar);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .provider-sidebar[data-open="true"] {
+    transform: translateX(0);
+  }
+
+  @media (min-width: 768px) {
+    .provider-sidebar {
+      position: static;
+      transform: translateX(0);
+    }
+  }
+
+  .provider-nav-item {
+    inline-size: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.75);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .provider-nav-item:hover {
+    background-color: rgb(255 255 255 / 0.1);
+    color: #FFFFFF;
+  }
+
+  .provider-nav-item[aria-current="page"] {
+    background-color: #059669;
+    color: #FFFFFF;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  }
+
+  /* =========================================================
+     Interactive SVG Map Styles (CSS-driven zoom/pan & pins)
+     ========================================================= */
+  .map-canvas {
+    inline-size: 100%;
+    block-size: 100%;
+    transform-origin: center center;
+    transform: scale(var(--map-zoom, 1)) translate(var(--map-pan-x, 0px), var(--map-pan-y, 0px));
+    transition: transform 0.2s ease-out;
+  }
+
+  .map-park {
+    fill: #DCFCE7;
+    stroke: #86EFAC;
+    stroke-width: 1.5;
+  }
+
+  .map-park-secondary {
+    fill: #DCFCE7;
+    stroke: #86EFAC;
+    stroke-width: 1;
+    opacity: 0.8;
+  }
+
+  .map-park-label {
+    font-size: 10px;
+    font-weight: 600;
+    fill: #15803D;
+    text-anchor: middle;
+    opacity: 0.7;
+  }
+
+  .map-street-secondary {
+    stroke: #E2E8F0;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .map-street-arterial {
+    stroke: #CBD5E1;
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .map-street-pavement {
+    stroke: #FFFFFF;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .map-street-label {
+    font-size: 8px;
+    font-weight: 600;
+    fill: #64748B;
+    letter-spacing: 0.5px;
+  }
+
+  .map-user-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: map-user-pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes map-user-pulse {
+    0%, 100% {
+      transform: scale(0.75);
+      opacity: 0.8;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 0.25;
+    }
+  }
+
+  .map-pin {
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  .map-pin-shape {
+    fill: var(--color-primary);
+    stroke: #FFFFFF;
+    stroke-width: 1.5;
+  }
+
+  .map-pin[data-selected="true"] .map-pin-shape {
+    fill: #15803D;
+    stroke: #FEF08A;
+    stroke-width: 2.5;
+  }
+
+  .map-pin-letter {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 800;
+    fill: #FFFFFF;
+    text-anchor: middle;
+  }
+
+  .map-pin-pill-bg {
+    fill: #FFFFFF;
+    stroke: #CBD5E1;
+    stroke-width: 1;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.08));
+  }
+
+  .map-pin[data-selected="true"] .map-pin-pill-bg {
+    fill: var(--color-primary);
+    stroke: #FFFFFF;
+  }
+
+  .map-pin-pill-text {
+    font-family: var(--font-sans);
+    font-size: 9.5px;
+    font-weight: 700;
+    fill: var(--color-primary);
+    text-anchor: middle;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .map-pin[data-selected="true"] .map-pin-pill-text {
+    fill: #FFFFFF;
+  }
+
+  /* =========================================================
+     Charts CSS (Bar & Line Charts)
+     ========================================================= */
+  .chart-svg {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+    user-select: none;
+  }
+
+  .chart-axis {
+    stroke: #CBD5E1;
+    stroke-width: 1.5;
+  }
+
+  .chart-grid-line {
+    stroke: #E2E8F0;
+    stroke-dasharray: 4 4;
+    stroke-width: 1;
+  }
+
+  .chart-grid-label {
+    font-size: 11px;
+    fill: #94A3B8;
+    text-anchor: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chart-bar {
+    transition: opacity 0.2s ease;
+  }
+
+  .chart-group:hover .chart-bar {
+    opacity: 0.88;
+  }
+
+  .chart-bar-value {
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--color-primary);
+    text-anchor: middle;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chart-label {
+    font-size: 12px;
+    font-weight: 600;
+    fill: #475569;
+    text-anchor: middle;
+  }
+
+  .chart-line {
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .chart-point {
+    fill: #FFFFFF;
+    stroke: var(--color-primary);
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.15s ease;
+  }
+
+  .chart-group:hover .chart-point {
+    transform: scale(1.25);
+  }
+}
+
+/* Modal and dialog rules per Modern Web Guidance */
+dialog.modal-dialog {
+  inline-size: 90%;
+  max-inline-size: 340px;
+  border-radius: 1.5rem;
+  background-color: #FFFFFF;
+  border: 1px solid rgb(226 232 240 / 0.8);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  margin: auto;
+}
+
 dialog:modal {
   overscroll-behavior: contain;
 }
@@ -45,4 +734,16 @@ dialog::backdrop {
   overscroll-behavior: contain;
   background-color: rgba(15, 23, 42, 0.55);
   backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-user-pulse {
+    animation: none;
+  }
+  .map-canvas,
+  .toggle-switch,
+  .toggle-switch::before,
+  .provider-sidebar {
+    transition: none;
+  }
 }
