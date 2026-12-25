@@ -16,8 +16,8 @@ export const ProviderLoginScreen: React.FC = () => {
   };
 
   return (
-    <main className="min-h-[calc(100vh-60px)] flex items-center justify-center p-4 bg-slate-100">
-      <div className="w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden grid grid-cols-1 md:grid-cols-2">
+    <main className="flex-1 flex overflow-y-auto p-4 bg-slate-100">
+      <div className="m-auto shrink-0 w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden grid grid-cols-1 md:grid-cols-2">
         {/* Left Side: Driveway Illustration & Value Proposition */}
         <section className="relative hidden md:flex flex-col justify-between p-8 bg-gradient-to-br from-[#1E3A5F] to-[#0F172A] text-white">
           <div>

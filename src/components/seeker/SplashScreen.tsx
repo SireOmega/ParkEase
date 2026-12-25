@@ -7,7 +7,7 @@ export const SplashScreen: React.FC = () => {
   const { setSeekerScreen } = useParkEase();
 
   return (
-    <section className="relative flex-1 flex flex-col justify-between p-6 bg-gradient-to-b from-emerald-50/60 via-white to-emerald-50/30">
+    <section className="relative flex-1 flex flex-col justify-between overflow-y-auto gap-6 p-6 bg-gradient-to-b from-emerald-50/60 via-white to-emerald-50/30">
       {/* Center Branding Block */}
       <div className="flex-1 flex flex-col items-center justify-center text-center px-4">
         <div className="mb-6">

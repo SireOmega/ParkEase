@@ -40,12 +40,12 @@ export const ProviderLayout: React.FC<ProviderLayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="flex h-[calc(100vh-56px)] w-full overflow-hidden bg-slate-50">
+    <div className="relative flex flex-1 min-h-0 w-full overflow-hidden bg-slate-50">
       {sidebarOpen && (
         <div
           aria-hidden="true"
           onClick={() => setSidebarOpen(false)}
-          className="fixed inset-0 bg-slate-900/60 z-30 md:hidden backdrop-blur-xs"
+          className="absolute inset-0 bg-slate-900/60 z-30 md:hidden backdrop-blur-xs"
         />
       )}
 

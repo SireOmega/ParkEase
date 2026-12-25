@@ -24,12 +24,12 @@ export const App: React.FC = () => {
   const { mode, seekerScreen, providerScreen, isProviderLoggedIn } = useParkEase();
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-900 font-sans selection:bg-[#E8F5EE] selection:text-[#1E6B43]">
+    <div className="h-dvh flex flex-col bg-slate-900 font-sans selection:bg-[#E8F5EE] selection:text-[#1E6B43]">
       {/* Discreet Presenter Control Bar (outside app viewport) */}
       <PresenterBar />
 
       {/* Main View Area based on active mode */}
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 min-h-0 flex flex-col">
         {mode === 'seeker' ? (
           <SeekerFrame>
             {seekerScreen === 'splash' && <SplashScreen />}

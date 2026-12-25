@@ -101,7 +101,7 @@ export const SpaceDetailsScreen: React.FC = () => {
       </div>
 
       {/* Space Details Body */}
-      <form onSubmit={handleBookNow} className="p-5 flex-1 flex flex-col">
+      <form onSubmit={handleBookNow} className="p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex-1 flex flex-col">
         <header>
           <h1 className="text-xl font-extrabold text-slate-900 leading-tight">{space.title}</h1>
           <address className="mt-1 text-xs text-slate-500 leading-normal not-italic">
@@ -138,7 +138,7 @@ export const SpaceDetailsScreen: React.FC = () => {
             <Clock className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
             <div>
               <dt className="text-[10px] text-slate-400 font-medium">Availability</dt>
-              <dd className="font-semibold text-slate-800 truncate">{space.availabilityWindow}</dd>
+              <dd className="font-semibold text-slate-800 text-balance">{space.availabilityWindow}</dd>
             </div>
           </div>
         </dl>

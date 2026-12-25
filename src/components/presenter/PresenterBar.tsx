@@ -46,12 +46,12 @@ export const PresenterBar: React.FC = () => {
   return (
     <aside
       aria-label="Presenter control bar"
-      className="sticky top-0 inset-x-0 z-50 bg-[#0F172A] text-white border-b border-slate-800 px-3 py-1.5 shadow-md select-none text-xs"
+      className="relative shrink-0 z-50 bg-[#0F172A] text-white border-b border-slate-800 px-3 pt-[calc(0.375rem+env(safe-area-inset-top))] pb-1.5 shadow-md select-none text-xs"
     >
       <div className="flex items-center justify-between gap-2 max-w-7xl mx-auto">
         {/* Left: Mode Switcher */}
         <div className="flex items-center gap-1.5 min-w-0">
-          <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-400 hidden sm:flex items-center gap-1.5 mr-1 shrink-0">
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 hidden lg:flex items-center gap-1.5 mr-1 shrink-0">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
             Presenter:
           </span>
@@ -69,8 +69,8 @@ export const PresenterBar: React.FC = () => {
             >
               <Smartphone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>
-                <span className="hidden sm:inline">Parking </span>Seeker
-                <span className="hidden md:inline"> App</span>
+                <span className="hidden lg:inline">Parking </span>Seeker
+                <span className="hidden lg:inline"> App</span>
               </span>
             </button>
 
@@ -86,8 +86,8 @@ export const PresenterBar: React.FC = () => {
             >
               <LayoutDashboard className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>
-                <span className="hidden sm:inline">Parking </span>Provider
-                <span className="hidden md:inline"> Portal</span>
+                <span className="hidden lg:inline">Parking </span>Provider
+                <span className="hidden lg:inline"> Portal</span>
               </span>
             </button>
           </div>
@@ -95,7 +95,7 @@ export const PresenterBar: React.FC = () => {
 
         {/* Right: Desktop Shortcuts */}
         <div className="hidden sm:flex items-center gap-2 shrink-0">
-          <span className="text-[11px] text-slate-400 font-semibold hidden md:inline">Shortcuts:</span>
+          <span className="text-[11px] text-slate-400 font-semibold hidden lg:inline">Shortcuts:</span>
 
           <button
             type="button"

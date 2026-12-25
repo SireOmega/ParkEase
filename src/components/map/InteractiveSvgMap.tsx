@@ -56,7 +56,7 @@ export const InteractiveSvgMap: React.FC<InteractiveSvgMapProps> = ({
       <div
         role="group"
         aria-label="Map zoom controls"
-        className="absolute top-4 right-4 z-20 flex flex-col gap-1.5 rounded-xl bg-white/95 p-1 shadow-md border border-slate-200/80 backdrop-blur-sm"
+        className="absolute top-2 right-3.5 z-20 flex flex-col gap-1.5 rounded-xl bg-white/95 p-1 shadow-md border border-slate-200/80 backdrop-blur-sm"
       >
         <button
           type="button"
@@ -84,12 +84,12 @@ export const InteractiveSvgMap: React.FC<InteractiveSvgMapProps> = ({
         </button>
       </div>
 
-      {/* SVG Canvas */}
+      {/* Fit the parking pins on short screens and let surrounding streets fill taller maps. */}
       <svg
-        viewBox="0 0 400 520"
+        viewBox="0 140 400 270"
         role="img"
         aria-label="Interactive parking map of Central Bengaluru"
-        className="map-canvas"
+        className="map-canvas overflow-visible"
         style={mapCssVars}
       >
         <defs>
@@ -108,17 +108,11 @@ export const InteractiveSvgMap: React.FC<InteractiveSvgMapProps> = ({
           d="M 120 180 Q 150 140 210 160 Q 250 190 230 250 Q 180 270 140 240 Z"
           className="map-park"
         />
-        <text x="175" y="215" className="map-park-label">
-          Cubbon Park
-        </text>
 
         <path
           d="M 280 320 Q 320 300 360 330 Q 370 380 330 400 Q 270 370 280 320 Z"
           className="map-park-secondary"
         />
-        <text x="325" y="355" className="map-park-label">
-          Kanteerava
-        </text>
 
         {/* Secondary Neighborhood Grids */}
         <g className="map-street-secondary">
@@ -148,14 +142,20 @@ export const InteractiveSvgMap: React.FC<InteractiveSvgMapProps> = ({
           <line x1="50" y1="390" x2="380" y2="390" />
         </g>
 
-        {/* Street Names */}
+        {/* Map labels */}
+        <text x="177" y="243" className="map-park-label">
+          Cubbon Park
+        </text>
+        <text x="326" y="378" className="map-park-label">
+          Kanteerava
+        </text>
         <text x="50" y="204" className="map-street-label">
           MG ROAD
         </text>
-        <text x="265" y="274" className="map-street-label">
+        <text x="45" y="274" className="map-street-label">
           RESIDENCY ROAD
         </text>
-        <text x="245" y="235" className="map-street-label" transform="rotate(68, 245, 235)">
+        <text x="226" y="262" className="map-street-label" transform="rotate(74, 226, 262)">
           LAVELLE ROAD
         </text>
 

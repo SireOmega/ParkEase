@@ -25,7 +25,7 @@ export const MyBookingsScreen: React.FC = () => {
   const displayedList = activeTab === 'Current' ? currentBookings : pastBookings;
 
   return (
-    <section className="relative flex-1 flex flex-col h-full bg-[#F8FAFC] overflow-hidden pb-16">
+    <section className="relative flex-1 flex flex-col min-h-0 bg-[#F8FAFC] overflow-hidden">
       {/* Screen Header */}
       <header className="px-5 pt-4 pb-3 bg-white border-b border-slate-200">
         <h1 className="text-lg font-extrabold text-slate-900">My Bookings</h1>

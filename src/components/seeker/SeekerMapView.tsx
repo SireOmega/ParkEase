@@ -4,7 +4,7 @@ import { ParkEaseLogo } from '../ui/ParkEaseLogo';
 import { InteractiveSvgMap } from '../map/InteractiveSvgMap';
 import { useParkEase } from '../../context/ParkEaseContext';
 import { formatDistance, formatInr } from '../../utils/geo';
-import type { VehicleFilter, ParkingSpace } from '../../types/parkease';
+import type { VehicleFilter } from '../../types/parkease';
 
 const FILTER_OPTIONS: readonly VehicleFilter[] = ['All', 'Car', 'Scooty', 'Bike'];
 
@@ -22,31 +22,27 @@ export const SeekerMapView: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredSpaces = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
     return state.spaces.filter((space) => {
       if (!space.isActive) return false;
       if (activeFilter !== 'All' && !space.supportedVehicles.includes(activeFilter)) {
         return false;
       }
-      if (searchQuery.trim().length > 0) {
-        const q = searchQuery.toLowerCase();
-        return space.title.toLowerCase().includes(q) || space.address.toLowerCase().includes(q);
+      if (query) {
+        return space.title.toLowerCase().includes(query) || space.address.toLowerCase().includes(query);
       }
       return true;
     });
   }, [state.spaces, activeFilter, searchQuery]);
 
-  const activeSpace: ParkingSpace | undefined = useMemo(() => {
-    const found = state.spaces.find((s) => s.id === selectedSpaceId);
-    if (found) return found;
-    return filteredSpaces[0] ?? state.spaces[0];
-  }, [state.spaces, selectedSpaceId, filteredSpaces]);
+  const activeSpace = filteredSpaces.find((space) => space.id === selectedSpaceId) ?? filteredSpaces[0];
 
   return (
-    <section className="relative flex-1 flex flex-col h-full overflow-hidden bg-slate-50">
+    <section className="seeker-map relative flex-1 min-h-0 overflow-y-auto bg-[#F1F5F9]">
       <h1 className="visually-hidden">Nearby Parking Spaces in Bengaluru</h1>
 
       {/* Top Header */}
-      <header className="relative z-20 flex items-center justify-between px-4 py-3 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+      <header className="relative shrink-0 z-20 flex items-center justify-between px-4 py-2 [@media(max-height:22rem)]:py-0 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
         <button
           type="button"
           aria-label="Menu"
@@ -69,9 +65,9 @@ export const SeekerMapView: React.FC = () => {
         </button>
       </header>
 
-      {/* Floating Controls: Semantic <search> & Vehicle Filter Pills */}
-      <div className="absolute top-16 inset-x-0 z-20 px-3.5 flex flex-col gap-2 pointer-events-none">
-        <search className="relative w-full pointer-events-auto">
+      {/* Search and vehicle filters */}
+      <div className="relative shrink-0 z-20 px-3.5 pt-2 flex flex-col gap-2">
+        <search className="relative w-full">
           <label htmlFor="seeker-space-search" className="visually-hidden">
             Search nearby parking spaces
           </label>
@@ -84,7 +80,7 @@ export const SeekerMapView: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search nearby..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white text-slate-900 text-xs font-medium placeholder-slate-400 shadow-md border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-[#1E6B43]/50 transition"
+            className="w-full pl-10 pr-4 py-2 rounded-full bg-white text-slate-900 text-base framed:text-sm font-medium placeholder-slate-400 shadow-md border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-[#1E6B43]/50 transition"
           />
         </search>
 
@@ -92,7 +88,7 @@ export const SeekerMapView: React.FC = () => {
         <div
           role="group"
           aria-label="Filter by vehicle type"
-          className="flex items-center gap-2 overflow-x-auto pb-1 pointer-events-auto no-scrollbar"
+          className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar"
         >
           {FILTER_OPTIONS.map((filter) => {
             const isActive = activeFilter === filter;
@@ -102,7 +98,7 @@ export const SeekerMapView: React.FC = () => {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveFilter(filter)}
-                className="filter-pill"
+                className="filter-pill flex-1"
               >
                 {filter === 'All' ? 'All Spaces' : filter}
               </button>
@@ -112,7 +108,7 @@ export const SeekerMapView: React.FC = () => {
       </div>
 
       {/* Interactive Map Engine */}
-      <div className="flex-1 w-full h-full relative z-10">
+      <div className="seeker-map-canvas flex-1 min-h-48 relative z-10">
         <InteractiveSvgMap
           spaces={filteredSpaces}
           selectedSpaceId={activeSpace?.id ?? null}
@@ -121,16 +117,16 @@ export const SeekerMapView: React.FC = () => {
         />
       </div>
 
-      {/* Floating Preview Card (Semantic button above bottom navigation) */}
-      {activeSpace && (
-        <div className="absolute bottom-16 inset-x-3.5 z-20 pointer-events-auto">
+      {/* Preview the selected result above the navigation */}
+      {activeSpace ? (
+        <div className="relative shrink-0 px-3.5 py-2.5 [@media(max-height:22rem)]:py-1 z-20">
           <button
             type="button"
             onClick={() => {
               setSelectedSpaceId(activeSpace.id);
               setSeekerScreen('details');
             }}
-            className="w-full text-left bg-white rounded-2xl p-3 shadow-xl border border-slate-200/90 flex items-center gap-3.5 cursor-pointer hover:border-[#1E6B43] transition-all active:scale-[0.99] group"
+            className="w-full text-left bg-white rounded-2xl p-3 [@media(max-height:22rem)]:p-1.5 shadow-xl border border-slate-200/90 flex items-center gap-3.5 cursor-pointer hover:border-[#1E6B43] transition-all active:scale-[0.99] group"
           >
             <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-slate-100 border border-slate-200/60">
               <img
@@ -175,6 +171,10 @@ export const SeekerMapView: React.FC = () => {
             </div>
           </button>
         </div>
+      ) : (
+        <p role="status" className="m-3.5 rounded-2xl bg-white p-4 text-center text-sm text-slate-600 shadow-md">
+          No matching spaces. Try a different search or vehicle type.
+        </p>
       )}
     </section>
   );

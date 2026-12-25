@@ -6,7 +6,7 @@ export const SeekerProfileScreen: React.FC = () => {
   const { setSeekerScreen } = useParkEase();
 
   return (
-    <section className="relative flex-1 flex flex-col h-full bg-[#F8FAFC] overflow-y-auto pb-16">
+    <section className="relative flex-1 flex flex-col min-h-0 bg-[#F8FAFC] overflow-y-auto">
       <header className="px-5 pt-4 pb-3 bg-white border-b border-slate-200">
         <h1 className="text-lg font-extrabold text-slate-900">My Profile</h1>
       </header>
